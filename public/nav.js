@@ -1,0 +1,88 @@
+(function () {
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const dialog = document.querySelector("[data-nav-dialog]");
+  const closeBtn = document.querySelector("[data-nav-close]");
+
+  function openNav() {
+    if (!dialog || !toggle) return;
+    dialog.classList.add("is-open");
+    dialog.removeAttribute("hidden");
+    toggle.setAttribute("aria-expanded", "true");
+    (closeBtn || dialog.querySelector("a")).focus();
+  }
+
+  function closeNav() {
+    if (!dialog || !toggle) return;
+    dialog.classList.remove("is-open");
+    dialog.setAttribute("hidden", "");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+
+  if (toggle && dialog) {
+    toggle.addEventListener("click", function () {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      if (open) closeNav();
+      else openNav();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeNav);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        e.preventDefault();
+        closeNav();
+        const modal = document.querySelector("[data-delete-modal].is-open");
+        if (modal) return;
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(function (group) {
+    group.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn || btn.tagName === "A") return;
+      e.preventDefault();
+      group.querySelectorAll("[data-cat]").forEach(function (b) {
+        b.setAttribute("aria-checked", b === btn ? "true" : "false");
+      });
+      const cat = btn.getAttribute("data-cat");
+      document.querySelectorAll("[data-item-cat]").forEach(function (card) {
+        const show = cat === "all" || card.getAttribute("data-item-cat") === cat;
+        card.hidden = !show;
+      });
+      const visible = document.querySelectorAll("[data-item-cat]:not([hidden])").length;
+      const empty = document.querySelector("[data-filter-empty]");
+      if (empty) empty.hidden = visible > 0;
+    });
+  });
+
+  const openDelete = document.querySelector("[data-open-delete]");
+  const modal = document.querySelector("[data-delete-modal]");
+  const cancelDelete = document.querySelector("[data-cancel-delete]");
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    if (openDelete) openDelete.focus();
+  }
+
+  if (openDelete && modal) {
+    openDelete.addEventListener("click", function () {
+      modal.classList.add("is-open");
+      (cancelDelete || modal).focus();
+    });
+  }
+  if (cancelDelete) cancelDelete.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+      e.preventDefault();
+      closeModal();
+    }
+  });
+
+  document.querySelectorAll("form[data-lock]").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      const btn = form.querySelector("[type=submit]");
+      if (btn) btn.setAttribute("disabled", "disabled");
+    });
+  });
+})();

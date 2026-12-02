@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karya — Amanaia Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <p class="example-banner">State: daftar publik kosong</p>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+  <header class="inner-header">
+    <a class="wordmark" href="beranda.html">Amanaia</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu" style="color:#111;border-color:#111">Menu</button>
+  </header>
+  <div class="nav-dialog" id="menu" data-nav-dialog hidden>
+    <button class="btn btn--ghost" type="button" data-nav-close>Tutup</button>
+    <ul class="nav-list">
+      <li><a href="beranda.html">Beranda</a></li>
+      <li><a href="karya.html" aria-current="page">Karya</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </div>
+  <div class="split">
+    <aside class="index-nav">
+      <a class="wordmark" href="beranda.html">Amanaia</a>
+      <nav aria-label="Utama">
+        <a href="beranda.html">Beranda</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="karya.html" aria-current="page">Karya</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </aside>
+    <main id="isi">
+      <div class="page-head"><h1>Karya</h1></div>
+      <div class="empty">
+        <h2>Belum ada karya yang diterbitkan</h2>
+        <p>Situs tetap bisa dipakai. Lihat latar belakang atau cara menghubungi.</p>
+        <p>
+          <a class="btn" href="tentang.html">Tentang</a>
+          <a class="btn btn--ghost" href="kontak.html" style="color:#111;border-color:#111">Kontak</a>
+        </p>
+      </div>
+    </main>
+  </div>
+  <script src="assets/mockups.js"></script>
+</body>
+</html>

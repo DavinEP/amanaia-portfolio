@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konten situs — CMS Amanaia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="cms-body">
+  <p class="example-banner">Asumsi A4: beranda, tentang, kontak diubah di sini</p>
+  <div class="cms-shell">
+    <aside class="cms-side">
+      <a class="wordmark" href="cms-dasbor.html">Amanaia CMS</a>
+      <nav aria-label="CMS">
+        <a href="cms-dasbor.html">Dasbor</a>
+        <a href="cms-karya.html">Karya</a>
+        <a href="cms-situs.html" aria-current="page">Konten situs</a>
+        <a href="cms-login.html">Keluar</a>
+      </nav>
+    </aside>
+    <div>
+    <a class="skip-link" href="#isi">Langsung ke isi</a>
+    <main class="cms-main" id="isi">
+      <h1>Konten situs</h1>
+      <form class="form-grid" action="cms-situs.html" method="get">
+        <div>
+          <div class="field">
+            <label for="ownerName">Nama tampil</label>
+            <input id="ownerName" value="Amanaia" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="role">Headline peran</label>
+            <input id="role" value="Business analyst" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="intro">Intro beranda</label>
+            <textarea id="intro">Contoh intro singkat untuk recruiter.</textarea>
+          </div>
+          <div class="field">
+            <label for="about">Isi tentang</label>
+            <textarea id="about" style="min-height:10rem">Contoh profil.</textarea>
+          </div>
+        </div>
+        <aside class="panel">
+          <h2 style="font-size:1.1rem">Kanal kontak</h2>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" value="contoh@example.com">
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn</label>
+            <input id="linkedin" type="url" value="https://www.linkedin.com">
+          </div>
+          <div class="field">
+            <label for="github">GitHub</label>
+            <input id="github" type="url" value="https://github.com">
+          </div>
+          <button class="btn btn--primary" type="submit">Simpan</button>
+        </aside>
+      </form>
+    </main>
+    </div>
+  </div>
+</body>
+</html>

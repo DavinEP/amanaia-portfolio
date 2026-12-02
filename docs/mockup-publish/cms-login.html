@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — CMS Amanaia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="cms-body">
+  <p class="example-banner">CMS mockup — jangan masukkan kata sandi nyata</p>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+  <main class="login-card" id="isi">
+    <p class="kicker">CMS</p>
+    <h1>Masuk</h1>
+    <p class="muted">Satu akun admin. Tidak ada tautan daftar atau lupa kata sandi di v1.</p>
+    <form action="cms-dasbor.html" method="get">
+      <div class="field">
+        <label for="loginId">Email</label>
+        <input id="loginId" name="loginId" type="email" autocomplete="username" required maxlength="254">
+      </div>
+      <div class="field">
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+      </div>
+      <button class="btn btn--primary" type="submit">Masuk</button>
+    </form>
+  </main>
+</body>
+</html>

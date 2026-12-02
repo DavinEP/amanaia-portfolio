@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karya — memuat — Amanaia Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <p class="example-banner">State: memuat</p>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+  <header class="inner-header">
+    <a class="wordmark" href="beranda.html">Amanaia</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu" style="color:#111;border-color:#111">Menu</button>
+  </header>
+  <div class="nav-dialog" id="menu" data-nav-dialog hidden>
+    <button class="btn btn--ghost" type="button" data-nav-close>Tutup</button>
+    <ul class="nav-list">
+      <li><a href="karya.html" aria-current="page">Karya</a></li>
+    </ul>
+  </div>
+  <div class="split">
+    <aside class="index-nav">
+      <a class="wordmark" href="beranda.html">Amanaia</a>
+      <nav aria-label="Utama">
+        <a href="beranda.html">Beranda</a>
+        <a href="karya.html" aria-current="page">Karya</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </aside>
+    <main id="isi" aria-busy="true">
+      <div class="page-head"><h1>Karya</h1></div>
+      <p class="muted" aria-live="polite">Memuat</p>
+      <div class="card-grid">
+        <div class="shot-card skeleton"></div>
+        <div class="shot-card skeleton"></div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/mockups.js"></script>
+</body>
+</html>

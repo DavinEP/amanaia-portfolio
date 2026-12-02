@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubah karya — CMS Amanaia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="cms-body">
+  <p class="example-banner">Editor: error validasi contoh saat terbit tanpa slug</p>
+  <div class="cms-shell">
+    <aside class="cms-side">
+      <a class="wordmark" href="cms-dasbor.html">Amanaia CMS</a>
+      <nav aria-label="CMS">
+        <a href="cms-dasbor.html">Dasbor</a>
+        <a href="cms-karya.html" aria-current="page">Karya</a>
+        <a href="cms-situs.html">Konten situs</a>
+        <a href="cms-login.html">Keluar</a>
+      </nav>
+    </aside>
+    <div>
+      <a class="skip-link" href="#isi">Langsung ke isi</a>
+      <main class="cms-main" id="isi">
+      <h1>Ubah karya</h1>
+      <div class="alert" role="alert">Lengkapi field yang ditandai sebelum menerbitkan.</div>
+      <form class="form-grid" action="cms-karya.html" method="get">
+        <div>
+          <div class="field">
+            <div class="label-row"><label for="title">Judul</label><span class="counter">42 / 120</span></div>
+            <input id="title" name="title" value="Pemetaan proses onboarding nasabah" maxlength="120" required>
+          </div>
+          <div class="field field--error">
+            <label for="slug">Slug</label>
+            <input id="slug" name="slug" value="" maxlength="80" aria-invalid="true" aria-describedby="slug-err">
+            <p class="field-error" id="slug-err">Slug wajib untuk status terbit. Pakai huruf kecil, angka, dan tanda hubung.</p>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="summary">Ringkasan</label><span class="counter">68 / 280</span></div>
+            <textarea id="summary" name="summary" maxlength="280">Contoh ringkasan: alur as-is, to-be, dan celah kontrol untuk tim produk.</textarea>
+          </div>
+          <div class="field">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" style="min-height:12rem">Paragraf, heading, list, tautan https. Bukan HTML bebas.</textarea>
+            <p class="helper">Elemen terlarang dibuang saat simpan.</p>
+          </div>
+          <div class="field">
+            <label for="cover">Sampul</label>
+            <div class="upload-box">
+              <input id="cover" type="file" accept="image/jpeg,image/png,image/webp">
+              <p class="helper">JPEG, PNG, atau WebP hingga 5 MB.</p>
+            </div>
+          </div>
+          <div class="field">
+            <span>Tautan</span>
+            <div class="panel">
+              <div class="field"><label for="link-label">Label</label><input id="link-label" value="Ringkasan PDF" maxlength="40"></div>
+              <div class="field"><label for="link-url">URL</label><input id="link-url" type="url" value="https://example.com"></div>
+              <button class="btn btn--ghost" type="button">Tambah tautan</button>
+            </div>
+          </div>
+        </div>
+        <aside class="panel">
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="draft">Draf</option>
+              <option value="published" selected>Terbit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">Kategori</label>
+            <select id="category" name="category">
+              <option value="business-analysis" selected>Business analysis</option>
+              <option value="software">Software</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="order">Urutan tampil</label>
+            <input id="order" name="order" type="number" value="10" min="-9999" max="9999">
+          </div>
+          <div class="field">
+            <label><input type="checkbox" checked> Unggulan di beranda</label>
+            <p class="helper">Maksimal 6 karya terbit.</p>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="metaTitle">Judul meta</label><span class="counter">0 / 70</span></div>
+            <input id="metaTitle" maxlength="70">
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="metaDesc">Deskripsi meta</label><span class="counter">0 / 160</span></div>
+            <textarea id="metaDesc" maxlength="160" style="min-height:5rem"></textarea>
+          </div>
+          <p class="cta-row">
+            <button class="btn btn--primary" type="submit">Simpan</button>
+            <button class="btn btn--primary" type="button" disabled>Menyimpan…</button>
+          </p>
+          <p class="helper">Tombol disabled = cegah kirim ganda (AC-A23).</p>
+        </aside>
+      </form>
+    </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentang — Amanaia Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <p class="example-banner">Contoh data — bukan biografi nyata</p>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+  <header class="inner-header">
+    <a class="wordmark" href="beranda.html">Amanaia</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu" style="color:#111;border-color:#111">Menu</button>
+  </header>
+  <div class="nav-dialog" id="menu" data-nav-dialog hidden>
+    <button class="btn btn--ghost" type="button" data-nav-close>Tutup</button>
+    <ul class="nav-list">
+      <li><a href="beranda.html">Beranda</a></li>
+      <li><a href="tentang.html" aria-current="page">Tentang</a></li>
+      <li><a href="karya.html">Karya</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </div>
+  <div class="split">
+    <aside class="index-nav">
+      <a class="wordmark" href="beranda.html">Amanaia</a>
+      <nav aria-label="Utama">
+        <a href="beranda.html">Beranda</a>
+        <a href="tentang.html" aria-current="page">Tentang</a>
+        <a href="karya.html">Karya</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </aside>
+    <main id="isi">
+      <div class="page-head">
+        <p class="kicker">Profil</p>
+        <h1>Tentang</h1>
+      </div>
+      <div class="about-layout">
+        <div class="portrait"><div class="visual visual--hero" aria-hidden="true"></div></div>
+        <div class="prose">
+          <p>Contoh teks: Amanaia bekerja sebagai business analyst — merapikan kebutuhan, aturan, dan bukti agar tim software membangun hal yang tepat.</p>
+          <p>Profil lengkap diisi dari CMS. Paragraf ini hanya untuk meninjau tipografi dan jarak.</p>
+          <h2 class="kicker">Fokus</h2>
+          <ul class="skill-list">
+            <li class="chip">Proses bisnis</li>
+            <li class="chip">User story</li>
+            <li class="chip">Kriteria penerimaan</li>
+            <li class="chip">Workshop</li>
+            <li class="chip">Spesifikasi fungsional</li>
+          </ul>
+          <p><a class="btn" href="kontak.html">Hubungi</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/mockups.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karya — CMS Amanaia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="cms-body">
+  <p class="example-banner">CMS daftar: draf dan terbit. Hapus memakai dialog.</p>
+  <div class="cms-shell">
+    <aside class="cms-side">
+      <a class="wordmark" href="cms-dasbor.html">Amanaia CMS</a>
+      <nav aria-label="CMS">
+        <a href="cms-dasbor.html">Dasbor</a>
+        <a href="cms-karya.html" aria-current="page">Karya</a>
+        <a href="cms-situs.html">Konten situs</a>
+        <a href="cms-login.html">Keluar</a>
+      </nav>
+    </aside>
+    <div>
+      <div class="cms-top">
+        <strong>Karya</strong>
+        <a class="btn btn--primary" href="cms-editor.html">Buat</a>
+      </div>
+      <a class="skip-link" href="#isi">Langsung ke isi</a>
+      <main class="cms-main" id="isi">
+        <div class="label-row">
+          <h1>Karya</h1>
+          <a class="btn btn--primary" href="cms-editor.html">Buat karya</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th>
+              <th>Status</th>
+              <th>Kategori</th>
+              <th>Urutan</th>
+              <th>Unggulan</th>
+              <th>Diubah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Judul">Pemetaan proses onboarding nasabah</td>
+              <td data-label="Status"><span class="badge badge--live">Terbit</span></td>
+              <td data-label="Kategori">Business analysis</td>
+              <td data-label="Urutan">10</td>
+              <td data-label="Unggulan">Ya</td>
+              <td data-label="Diubah">2 Des 2026, 09.10</td>
+              <td data-label="Aksi">
+                <div class="row-actions">
+                  <a class="btn btn--ghost" href="cms-editor.html">Ubah</a>
+                  <button class="btn btn--ghost" type="button" data-open-delete>Hapus</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Judul">Spesifikasi portal mitra</td>
+              <td data-label="Status"><span class="badge badge--live">Terbit</span></td>
+              <td data-label="Kategori">Software</td>
+              <td data-label="Urutan">20</td>
+              <td data-label="Unggulan">Ya</td>
+              <td data-label="Diubah">1 Des 2026, 16.40</td>
+              <td data-label="Aksi">
+                <div class="row-actions">
+                  <a class="btn btn--ghost" href="cms-editor.html">Ubah</a>
+                  <button class="btn btn--ghost" type="button">Hapus</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Judul">Catatan workshop backlog</td>
+              <td data-label="Status"><span class="badge badge--draft">Draf</span></td>
+              <td data-label="Kategori">Lainnya</td>
+              <td data-label="Urutan">100</td>
+              <td data-label="Unggulan">Tidak</td>
+              <td data-label="Diubah">28 Nov 2026, 11.02</td>
+              <td data-label="Aksi">
+                <div class="row-actions">
+                  <a class="btn btn--ghost" href="cms-editor.html">Ubah</a>
+                  <button class="btn btn--ghost" type="button">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </div>
+  <div class="dialog-backdrop" data-delete-modal>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hapus-judul">
+      <h2 id="hapus-judul">Hapus karya?</h2>
+      <p>Hapus “Pemetaan proses onboarding nasabah”? Tindakan ini tidak bisa dibatalkan.</p>
+      <p class="cta-row">
+        <button class="btn btn--ghost" type="button" data-cancel-delete>Batal</button>
+        <button class="btn btn--danger" type="button" data-confirm-delete>Hapus</button>
+      </p>
+    </div>
+  </div>
+  <div class="toast" data-toast hidden role="status"></div>
+  <script src="assets/mockups.js"></script>
+</body>
+</html>

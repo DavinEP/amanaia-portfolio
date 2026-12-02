@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amanaia Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <p class="example-banner">Contoh data — visual asli mockup, bukan foto referensi</p>
+  <a class="skip-link" href="#isi">Langsung ke isi</a>
+  <div class="home-stage">
+  <header class="hero-header">
+    <a class="wordmark" href="beranda.html">Amanaia</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Utama">
+      <ul class="nav-list desktop-only">
+        <li><a href="beranda.html" aria-current="page">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="karya.html">Karya</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="nav-dialog" id="menu" data-nav-dialog hidden>
+    <button class="btn btn--ghost" type="button" data-nav-close>Tutup</button>
+    <ul class="nav-list">
+      <li><a href="beranda.html" aria-current="page">Beranda</a></li>
+      <li><a href="tentang.html">Tentang</a></li>
+      <li><a href="karya.html">Karya</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </div>
+  <section class="hero-bleed" aria-label="Pengantar">
+    <div class="visual visual--hero visual--dots" aria-hidden="true"></div>
+    <div class="hero-copy" id="isi">
+      <p class="kicker">Business analyst</p>
+      <h1>Dari kebutuhan ke spesifikasi</h1>
+      <p class="lede">Contoh intro: memetakan proses, aturan, dan bukti agar tim software membangun hal yang tepat. Teks diisi admin lewat CMS.</p>
+      <div class="cta-row">
+        <a class="btn" href="karya.html">Lihat karya</a>
+        <a class="btn btn--ghost" href="tentang.html">Tentang</a>
+        <a class="btn btn--ghost" href="kontak.html">Kontak</a>
+      </div>
+    </div>
+  </section>
+  </div>
+  <main class="wrap section" aria-labelledby="unggulan-judul">
+    <h2 id="unggulan-judul">Karya unggulan</h2>
+    <div class="card-grid">
+      <a class="shot-card" href="karya-detail.html">
+        <div class="visual visual--ba visual--dots" aria-hidden="true"></div>
+        <div class="shot-card__body">
+          <h3>Pemetaan proses onboarding nasabah</h3>
+          <p class="sub">Business analysis</p>
+        </div>
+      </a>
+      <a class="shot-card" href="karya-detail.html">
+        <div class="visual visual--sw visual--dots" aria-hidden="true"></div>
+        <div class="shot-card__body">
+          <h3>Spesifikasi portal mitra</h3>
+          <p class="sub">Software</p>
+        </div>
+      </a>
+      <a class="shot-card" href="karya-detail.html">
+        <div class="visual visual--ln visual--dots" aria-hidden="true"></div>
+        <div class="shot-card__body">
+          <h3>Workshop prioritas backlog</h3>
+          <p class="sub">Lainnya</p>
+        </div>
+      </a>
+    </div>
+  </main>
+  <script src="assets/mockups.js"></script>
+</body>
+</html>
