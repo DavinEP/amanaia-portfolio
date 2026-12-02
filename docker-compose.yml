@@ -1,0 +1,67 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment: &app-env
+      PORT: "3000"
+      LISTEN_HOST: "0.0.0.0"
+      DATABASE_PATH: /app/data/amanaia.db
+      UPLOAD_DIR: /app/data/uploads
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      SESSION_SECURE: "true"
+      ADMIN_LOGIN_ID: ${ADMIN_LOGIN_ID:?ADMIN_LOGIN_ID is required}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD is required}
+      ADMIN_DISPLAY_NAME: ${ADMIN_DISPLAY_NAME:-Amanaia}
+    volumes:
+      - app-data:/app/data
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.davinep-web.rule=Host(`web-davinep.kece.in`)
+      - traefik.http.routers.davinep-web.entrypoints=websecure
+      - traefik.http.routers.davinep-web.tls.certresolver=letsencrypt
+      - traefik.http.services.davinep-web.loadbalancer.server.port=3000
+
+  cms:
+    build: .
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - app-data:/app/data
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.davinep-cms.rule=Host(`cms-davinep.kece.in`)
+      - traefik.http.routers.davinep-cms.entrypoints=websecure
+      - traefik.http.routers.davinep-cms.tls.certresolver=letsencrypt
+      - traefik.http.services.davinep-cms.loadbalancer.server.port=3000
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - app-data:/app/data
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.davinep-api.rule=Host(`api-davinep.kece.in`)
+      - traefik.http.routers.davinep-api.entrypoints=websecure
+      - traefik.http.routers.davinep-api.tls.certresolver=letsencrypt
+      - traefik.http.services.davinep-api.loadbalancer.server.port=3000
+
+volumes:
+  app-data:
+
+networks:
+  traefik:
+    external: true

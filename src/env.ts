@@ -25,6 +25,7 @@ loadDotEnv(path.resolve(process.cwd(), ".env"));
 
 export const env = {
   port: Number(process.env.PORT || 3000),
+  listenHost: process.env.LISTEN_HOST || "127.0.0.1",
   databasePath: process.env.DATABASE_PATH || "./data/amanaia.db",
   uploadDir: process.env.UPLOAD_DIR || "./data/uploads",
   sessionSecret: process.env.SESSION_SECRET || "",

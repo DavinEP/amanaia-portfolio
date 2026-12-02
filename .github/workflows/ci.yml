@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SESSION_SECRET: ci-session-secret-ok
+      ADMIN_LOGIN_ID: ci@example.com
+      ADMIN_PASSWORD: CiPassword12x
+      ADMIN_DISPLAY_NAME: Amanaia
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.21.1"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/check-compose.mjs
+      - run: docker compose config --quiet

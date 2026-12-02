@@ -7,7 +7,7 @@ assertRuntimeEnv();
 const db = await seed();
 const app = createApp(db, env.uploadDir);
 
-serve({ fetch: app.fetch, port: env.port, hostname: "127.0.0.1" }, (info) => {
+serve({ fetch: app.fetch, port: env.port, hostname: env.listenHost }, (info) => {
   const host = info.address.replace(/^::ffff:/i, "");
   console.info(`Amanaia Portfolio listening on http://${host}:${info.port}`);
 });
